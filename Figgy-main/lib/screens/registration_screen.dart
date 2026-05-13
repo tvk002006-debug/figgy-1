@@ -40,7 +40,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   final String _baseUrl = figgyApiBaseUrl;
 
-  // Total steps: 0=OTP 1=DataFetch 2=ProfileConfirm 3=KYC 4=Wallet 5=Plan 6=Success
+  // Total steps: 0=OTP 1=DataFetch 2=ProfileConfirm 3=KYC 4=Plan 5=Activate 6=Success
   static const int _totalSteps = 7;
 
   static const List<String> _stepTitles = [
@@ -48,8 +48,8 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     'Fetching data',
     'Profile',
     'KYC Docs',
-    'Wallet',
     'Choose Plan',
+    'Activate Policy',
     'Done',
   ];
 
@@ -147,15 +147,15 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
           ),
           // Step 3: KYC
           StepKyc(onContinue: _next),
-          // Step 4: Wallet
+          // Step 4: Plan
+          StepPlan(
+            onActivate: () => _next(),
+          ),
+          // Step 5: Activate (formerly Wallet)
           StepWallet(
             name: _nameCtrl.text,
             phone: _phoneCtrl.text,
-            onConfirm: _next,
-          ),
-          // Step 5: Plan
-          StepPlan(
-            onActivate: () async {
+            onConfirm: () async {
               await _completeRegistration();
               _next();
             },

@@ -9,7 +9,11 @@ load_dotenv(dotenv_path=_DOTENV_PATH)
 class Config:
     """Config class for the Flask application."""
     MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017/figgy")
-    # Toggle MongoDB: Set to False to use In-Memory storage (Demo Mode)
+    # SQL Database URI (MySQL)
+    SQLALCHEMY_DATABASE_URI = os.getenv("DATABASE_URL", "mysql://root:root@localhost/figgy_db")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    
+    # Toggle Database: Set to False to use In-Memory storage (Demo Mode)
     USE_DB = os.getenv("USE_DB", "False").lower() == "true"
 
     # Razorpay Payment Gateway (subscription checkout)
